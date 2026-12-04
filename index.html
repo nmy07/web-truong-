@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Trường Cao đẳng Nghề Sóc Trăng</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        body{background:linear-gradient(135deg,#fce4ec,#f8bbd9);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+        .box{background:#fff; padding:40px 30px; border-radius:24px; box-shadow:0 8px 32px rgba(216,112,147,.15); width:100%; max-width:400px; text-align:center}
+        .flower{font-size:48px; margin-bottom:10px}
+        .school-name{color:#b74b76; font-size:17px; margin-bottom:20px}
+        h2{color:#c75b7a; font-size:28px; margin-bottom:30px}
+        .input-group{margin-bottom:20px; text-align:left}
+        label{display:block; color:#666; margin-bottom:8px; font-size:15px}
+        input,select{width:100%; padding:12px 15px; border:2px solid #f0d0dc; border-radius:10px; font-size:15px; outline:none}
+        input:focus,select:focus{border-color:#e88ea8}
+        button{width:100%; padding:13px; background:linear-gradient(90deg,#f095b0,#d87093); color:white; border:none; border-radius:10px; font-size:17px; font-weight:bold; cursor:pointer; margin-top:5px}
+        button:hover{opacity:.92}
+        .btn-red{background:#e74c3c; margin-top:12px}
+        .btn-gray{background:#7f8c8d; margin-top:12px}
+        .link-row{margin-top:25px; font-size:14px}
+        .link-row a{color:#c75b7a; text-decoration:none; margin:0 10px}
+        .link-row a:hover{text-decoration:underline}
+        .form{display:none}
+        .form.active{display:block}
+        .msg{margin-top:15px; font-size:14px; min-height:20px}
+        .error{color:#e74c3c}
+        .success{color:#27ae60; display:none}
+        .info{margin-top:15px; padding:12px; background:#fef5f8; border-radius:8px; display:none; font-size:14px; color:#666}
+        .ds{margin-top:20px; padding-top:15px; border-top:1px dashed #f0d0dc; max-height:280px; overflow-y:auto; text-align:left}
+        .ds h4{color:#c75b7a; text-align:center; margin-bottom:12px}
+        .item{padding:10px 0; border-bottom:1px solid #f5e9ee; font-size:14px}
+        .back{margin-top:15px; font-size:14px}
+        .back a{color:#888; text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="box">
+    <div class="flower">🌸</div>
+    <p class="school-name">Trường Cao đẳng Nghề Sóc Trăng</p>
+
+    <div id="dangnhap" class="form active">
+        <h2>Đăng Nhập</h2>
+        <div class="input-group">
+            <label>Tên người dùng</label>
+            <input type="text" id="uname" placeholder="Nhập họ và tên">
+        </div>
+        <div class="input-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="pword" placeholder="Nhập số điện thoại">
+        </div>
+        <button onclick="dangNhap()">✨ Đăng Nhập</button><div class="msg error" id="loi"></div>
+        <div class="link-row">
+            <a href="#" onclick="show('dangky');return false;">📝 Tạo tài khoản</a>
+            <a href="#" onclick="show('admin');return false;">🔐 Quản trị viên</a>
+        </div>
+    </div>
+
+    <div id="dangky" class="form">
+        <h2>Tạo Tài Khoản</h2>
+        <div class="input-group">
+            <label>Họ và tên</label>
+            <input type="text" id="ten" placeholder="Nhập họ và tên">
+        </div>
+        <div class="input-group">
+            <label>Số điện thoại</label>
+            <input type="tel" id="sdt" placeholder="Nhập số điện thoại">
+        </div>
+        <div class="input-group">
+            <label>Ngành học</label>
+            <select id="nganh">
+                <option value="">-- Chọn ngành học --</option>
+                <option>Công nghệ Thông tin</option>
+                <option>Kỹ thuật Xây dựng</option>
+                <option>Thú y</option>
+                <option>Chế biến Thực phẩm</option>
+                <option>Điện lạnh</option>
+            </select>
+        </div>
+        <button onclick="taoTK()">✅ Hoàn thành đăng ký</button>
+        <div class="msg success" id="thanhcong">✅ Đăng ký thành công! Đăng nhập nhé</div>
+        <div class="info" id="thongtin">
+            <strong>Thông tin tài khoản:</strong><br>
+            👤 Tên: <span id="t"></span><br>
+            🔒 MK: <span id="m"></span>
+        </div>
+        <div class="back"><a href="#" onclick="show('dangnhap');return false;">← Quay lại Đăng Nhập</a></div>
+    </div>
+
+    <div id="admin" class="form">
+        <h2>🔐 Quản Trị Viên</h2>
+        <div id="ad-login">
+            <div class="input-group">
+                <label>Tên đăng nhập Admin</label>
+                <input type="text" id="auser" placeholder="Nhập tên đăng nhập">
+            </div>
+            <div class="input-group">
+                <label>Mật khẩu Admin</label>
+                <input type="password" id="apass" placeholder="Nhập mật khẩu">
+            </div>
+            <button onclick="checkAdmin()">✅ Đăng Nhập Quản Trị</button>
+            <div class="msg error" id="ad-loi">❌ Sai tên đăng nhập hoặc mật khẩu!</div>
+        </div>
+        <div id="ad-ds" style="display:none;">
+            <h4>📋 Danh Sách Tài Khoản</h4>
+            <div class="ds" id="danhsach">
+                <p style="color:#999; font-style:italic; text-align:center">Chưa có dữ liệu...</p>
+            </div>
+            <button class="btn-red" onclick="xoaHet()">🗑️ Xóa tất cả dữ liệu</button>
+            <button class="btn-gray" onclick="dangXuatAdmin()">🚪 Đăng Xuất</button>
+        </div>
+        <div class="back"><a href="#" onclick="show('dangnhap');return false;">← Quay lại Đăng Nhập</a></div>
+    </div>
+</div><script>
+const ADMIN_USER = "admin", ADMIN_PASS = "123456";
+
+function show(id){
+    document.querySelectorAll('.form').forEach(f=>f.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('loi').textContent='';
+    document.getElementById('thanhcong').style.display='none';
+    document.getElementById('thongtin').style.display='none';
+    document.getElementById('ad-loi').style.display='none';
+    document.getElementById('ad-login').style.display='block';
+    document.getElementById('ad-ds').style.display='none';
+    document.getElementById('ten').value='';
+    document.getElementById('sdt').value='';
+    document.getElementById('nganh').value='';
+}
+
+function dangNhap(){
+    let u=document.getElementById('uname').value.trim();
+    let p=document.getElementById('pword').value.trim();
+    let ds=JSON.parse(localStorage.getItem('tk')||'[]');
+    let tim=ds.find(x=>x.u===u&&x.p===p);
+    
+    if(!u||!p){
+        document.getElementById('loi').textContent='⚠️ Nhập tên và mật khẩu';
+        return;
+    }
+    
+    if(tim){
+        window.location.href='trangchu.html';
+    }else{
+        document.getElementById('loi').textContent='❌ Sai tên hoặc mật khẩu!';
+    }
+}
+
+function taoTK(){
+    let ten=document.getElementById('ten').value.trim();
+    let sdt=document.getElementById('sdt').value.trim();
+    let nganh=document.getElementById('nganh').value;
+    
+    if(!ten||!sdt||!nganh){
+        alert('⚠️ Điền đầy đủ thông tin!');
+        return;
+    }
+    
+    let ds=JSON.parse(localStorage.getItem('tk')||'[]');
+    if(ds.find(x=>x.u===ten)){
+        alert('❌ Tên đã tồn tại!');
+        return;
+    }
+    
+    ds.push({u:ten,p:sdt,n:nganh});
+    localStorage.setItem('tk',JSON.stringify(ds));
+    
+    document.getElementById('t').textContent=ten;
+    document.getElementById('m').textContent=sdt;
+    document.getElementById('thanhcong').style.display='block';
+    document.getElementById('thongtin').style.display='block';
+}
+
+function checkAdmin(){
+    let u=document.getElementById('auser').value.trim();
+    let p=document.getElementById('apass').value.trim();
+    if(u===ADMIN_USER&&p===ADMIN_PASS){
+        document.getElementById('ad-login').style.display='none';
+        document.getElementById('ad-ds').style.display='block';
+        hienDS();
+    }else{
+        document.getElementById('ad-loi').style.display='block';
+        setTimeout(()=>document.getElementById('ad-loi').style.display='none',3000);
+    }
+}
+
+function hienDS(){
+    let ds=JSON.parse(localStorage.getItem('tk')||'[]');
+    let div=document.getElementById('danhsach');
+    if(ds.length===0){
+        div.innerHTML='<p style="color:#999; font-style:italic; text-align:center">Chưa có dữ liệu...</p>';
+        return;
+    }
+    div.innerHTML='';
+    ds.forEach((x,i)=>{
+        div.innerHTML+=`<div class="item"><strong>#${i+1}</strong><br>👤 ${x.u}<br>🔒 MK: ${x.p}<br>📚 ${x.n}</div>`;
+    });
+}function dangXuatAdmin(){
+    document.getElementById('ad-login').style.display='block';
+    document.getElementById('ad-ds').style.display='none';
+    document.getElementById('auser').value='';
+    document.getElementById('apass').value='';
+}
+
+function xoaHet(){
+    localStorage.removeItem('tk');
+    hienDS();
+}
+</script>
+</body>
+</html>
